@@ -53,6 +53,34 @@ Open a file, then sort, filter, summarize and export it, all in your browser. It
 - How large a file can be depends on the browser's memory, because the whole file is kept in memory while you view it.
 - JSON exports turn number and true/false columns back into numbers and booleans when that doesn't change the value. Everything else is exported as the original text.
 
+## 🛠️ Development
+
+The `index.html` you download is generated. The source lives in `src/` and is split into small files. A build script with no dependencies joins them back into the one self-contained file. You need Node.js 20 or newer. There is nothing to install.
+
+```
+src/
+  index.html      page markup, with {{css}}, {{engine}} and {{ui}} placeholders
+  styles.css
+  engine/         background worker: reading, parsing, types, sort/filter, stats, export
+  ui/             page code: grid, header, panels, columns, loading, keyboard…
+tests/            node:test tests for the engine and the built file
+build.mjs         joins src/ into index.html
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Build `index.html` from `src/` |
+| `npm run watch` | Rebuild whenever a file in `src/` changes |
+| `npm test` | Run the tests, including a check that `index.html` matches `src/` |
+| `npm run check` | Only check that `index.html` is up to date |
+
+How the build works:
+
+- **Shared scope.** The files in `src/ui/` are joined in order inside one function, so they share variables and functions without `import`/`export`. The `src/engine/` files are joined the same way to make the worker's source.
+- **Adding a file.** List it in `ENGINE_FILES` or `UI_FILES` in `build.mjs`.
+- **Safety checks.** The build stops with an error on a syntax error, or if a source file contains `</script`, which would break the page.
+- **Commit the build.** After changing `src/`, run `npm run build` and commit the rebuilt `index.html` as well. The live demo and the download link use that file.
+
 ## 📄 License
 
 This project is released under the [MIT License](LICENSE).

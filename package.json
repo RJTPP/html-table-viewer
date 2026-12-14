@@ -1,0 +1,17 @@
+{
+  "name": "html-table-viewer",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Single-file, offline viewer for CSV, TSV, JSON and JSONL files.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "check": "node build.mjs --check",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
